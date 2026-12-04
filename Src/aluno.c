@@ -2,6 +2,29 @@
 #include <string.h>
 #include "../include/aluno.h"
 
+void gerarAlunos(VetorAlunos *v, int quantidade) {
+
+    int i;
+
+    iniciarA(v);
+
+    for (i = 0; i < quantidade; i++) {
+
+        Aluno a;
+
+        iniciarAluno(
+            &a,
+            quantidade - i,
+            "Aluno Teste",
+            "Engenharia",
+            "Integral",
+            "teste@email.com"
+        );
+
+        inserirA(v, a);
+    }
+}
+
 void iniciarA(VetorAlunos *v){
 
     v->tamanho = 0;
@@ -65,3 +88,28 @@ void listarA(const VetorAlunos *v){
         imprimirAluno(&v->dados[i]);
     }
 }
+
+void bubbleSortA(VetorAlunos *v){
+
+    int i, j;
+    Aluno aux;
+
+    for(i=0; i < v->tamanho - 1; i++){
+
+        for(j=0; j < v->tamanho -1 -i; j++){
+
+            if(v->dados[j].matricula > v->dados[j+1].matricula){
+
+                aux = v->dados[j];
+                v->dados[j] = v->dados[j+1];
+                v->dados[j+1] = aux;
+
+            }
+        }
+    }
+}
+
+void selectionSortA(VetorAlunos *v){}
+
+void insertionSortA(VetorAlunos *v){}
+
