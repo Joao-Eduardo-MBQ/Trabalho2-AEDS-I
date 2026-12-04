@@ -23,5 +23,8 @@ int  inserirA(VetorAlunos *v, Aluno a);
 int  removerA(VetorAlunos *v, int matricula);
 int  buscarA(const VetorAlunos *v, int matricula);
 void listarA(const VetorAlunos *v);
+void bubbleSortA(VetorAlunos *v);
+void selectionSortA(VetorAlunos *v);
+void insertionSortA(VetorAlunos *v);
 
 #endif
