@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <time.h>
 #include <stdlib.h>
@@ -29,96 +30,142 @@ int main(void) {
     clock_t inicio, fim;
     double tempo;
 
-    //-- TESTE PARA 100 ALUNOS BUBBLE SORT --//
-
+    //-- TESTES BUBBLE SORT --//
     {
 
-    gerarAlunos(original, T1);
-    memcpy(teste, original, sizeof(VetorAlunos));
+    {
+        gerarAlunos(original, T1);
+        memcpy(teste, original, sizeof(VetorAlunos));
 
-    inicio = clock();
+        inicio = clock();
+        bubbleSortA(teste);
+        fim = clock();
 
-    bubbleSortA(teste);
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
 
-    fim = clock();
-
-    tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
-
-    printf("BubbleSort - 100 elementos: %.6f ms\n", tempo * 1000.0);
-
-    };
-
-    //-- TESTE PARA 1000 ALUNOS BUBBLE SORT --//
+        printf("BubbleSort - 100 elementos: %.6f ms\n", tempo * 1000.0);
+    }
 
     {
-    gerarAlunos(original, T2);
-    memcpy(teste, original, sizeof(VetorAlunos));
+        gerarAlunos(original, T2);
+        memcpy(teste, original, sizeof(VetorAlunos));
 
-    inicio = clock();
+        inicio = clock();
+        bubbleSortA(teste);
+        fim = clock();
 
-    bubbleSortA(teste);
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
 
-    fim = clock();
-
-    tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
-
-    printf("BubbleSort - 1000 elementos: %.6f ms\n", tempo * 1000.0);
-
-    };
-
-    //-- TESTE PARA 10000 ALUNOS BUBBLE SORT --//
+        printf("BubbleSort - 1000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
 
     {
-    gerarAlunos(original, T3);
-    memcpy(teste, original, sizeof(VetorAlunos));
+        gerarAlunos(original, T3);
+        memcpy(teste, original, sizeof(VetorAlunos));
 
-    inicio = clock();
+        inicio = clock();
+        bubbleSortA(teste);
+        fim = clock();
 
-    bubbleSortA(teste);
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
 
-    fim = clock();
-
-    tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
-
-    printf("BubbleSort - 10000 elementos: %.6f ms\n", tempo * 1000.0);
-
-    };
-
-    //-- TESTE PARA 100000 ALUNOS BUBBLE SORT --//
+        printf("BubbleSort - 10000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
 
     {
-    gerarAlunos(original, T4);
-    memcpy(teste, original, sizeof(VetorAlunos));
+        gerarAlunos(original, T4);
+        memcpy(teste, original, sizeof(VetorAlunos));
 
-    inicio = clock();
+        inicio = clock();
+        bubbleSortA(teste);
+        fim = clock();
 
-    bubbleSortA(teste);
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
 
-    fim = clock();
-
-    tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
-
-    printf("BubbleSort - 100000 elementos: %.6f ms\n", tempo * 1000.0);
-
-    };
-
-    //-- TESTE PARA 200000 ALUNOS BUBBLE SORT --//
+        printf("BubbleSort - 100000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
 
     {
-    gerarAlunos(original, T5);
-    memcpy(teste, original, sizeof(VetorAlunos));
+        gerarAlunos(original, T5);
+        memcpy(teste, original, sizeof(VetorAlunos));
 
-    inicio = clock();
+        inicio = clock();
+        bubbleSortA(teste);
+        fim = clock();
 
-    bubbleSortA(teste);
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
 
-    fim = clock();
+        printf("BubbleSort - 200000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+}
 
-    tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+    //-- TESTES SELECTION SORT --//
+    {
+    {
+        gerarAlunos(original, T1);
+        memcpy(teste, original, sizeof(VetorAlunos));
 
-    printf("BubbleSort - 200000 elementos: %.6f ms\n", tempo * 1000.0);
+        inicio = clock();
+        selectionSortA(teste);
+        fim = clock();
 
-    };
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("SelectionSort - 100 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+
+    {
+        gerarAlunos(original, T2);
+        memcpy(teste, original, sizeof(VetorAlunos));
+
+        inicio = clock();
+        selectionSortA(teste);
+        fim = clock();
+
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("SelectionSort - 1000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+
+    {
+        gerarAlunos(original, T3);
+        memcpy(teste, original, sizeof(VetorAlunos));
+
+        inicio = clock();
+        selectionSortA(teste);
+        fim = clock();
+
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("SelectionSort - 10000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+
+    {
+        gerarAlunos(original, T4);
+        memcpy(teste, original, sizeof(VetorAlunos));
+
+        inicio = clock();
+        selectionSortA(teste);
+        fim = clock();
+
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("SelectionSort - 100000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+
+    {
+        gerarAlunos(original, T5);
+        memcpy(teste, original, sizeof(VetorAlunos));
+
+        inicio = clock();
+        selectionSortA(teste);
+        fim = clock();
+
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("SelectionSort - 200000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+}
 
     free(original);
     free(teste);

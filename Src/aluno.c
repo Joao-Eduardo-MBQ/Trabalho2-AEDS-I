@@ -109,7 +109,29 @@ void bubbleSortA(VetorAlunos *v){
     }
 }
 
-void selectionSortA(VetorAlunos *v){}
+void selectionSortA(VetorAlunos *v) {
+
+    int i, j, menor;
+    Aluno aux;
+
+    for (i = 0; i < v->tamanho - 1; i++) {
+
+        menor = i;
+
+        for (j = i + 1; j < v->tamanho; j++) {
+
+            if (v->dados[j].matricula < v->dados[menor].matricula) {
+                menor = j;
+            }
+        }
+
+        if (menor != i) {
+            aux = v->dados[i];
+            v->dados[i] = v->dados[menor];
+            v->dados[menor] = aux;
+        }
+    }
+}
 
 void insertionSortA(VetorAlunos *v){}
 
