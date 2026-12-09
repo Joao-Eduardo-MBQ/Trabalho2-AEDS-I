@@ -166,6 +166,77 @@ int main(void) {
         printf("SelectionSort - 200000 elementos: %.6f ms\n", tempo * 1000.0);
     }
 }
+     //-- TESTES HEAP SORT --//
+
+     {
+     {
+        gerarAlunos(original, T1);
+        memcpy(teste, original, sizeof(VetorAlunos));
+
+        inicio = clock();
+        HeapSortA(teste, teste->tamanho);
+        fim = clock();
+
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("HeapSort - 100 elementos: %.6f ms\n", tempo * 1000.0);
+     }
+
+ {
+            gerarAlunos(original, T2);
+            memcpy(teste, original, sizeof(VetorAlunos));
+    
+            inicio = clock();
+            HeapSortA(teste, teste->tamanho);
+            fim = clock();
+    
+            tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+    
+            printf("HeapSort - 1000 elementos: %.6f ms\n", tempo * 1000.0);
+        }
+    
+        {
+            gerarAlunos(original, T3);
+            memcpy(teste, original, sizeof(VetorAlunos));
+    
+            inicio = clock();
+            HeapSortA(teste, teste->tamanho);
+            fim = clock();
+    
+            tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+    
+            printf("HeapSort - 10000 elementos: %.6f ms\n", tempo * 1000.0);
+        }
+    
+        {
+            gerarAlunos(original, T4);
+            memcpy(teste, original, sizeof(VetorAlunos));
+    
+            inicio = clock();
+            HeapSortA(teste, teste->tamanho);
+            fim = clock();
+    
+            tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+    
+            printf("HeapSort - 100000 elementos: %.6f ms\n", tempo * 1000.0);
+        }
+    
+        {
+            gerarAlunos(original, T5);
+            memcpy(teste, original, sizeof(VetorAlunos));
+    
+            inicio = clock();
+            HeapSortA(teste, teste->tamanho);
+            fim = clock();
+    
+            tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+    
+            printf("HeapSort - 200000 elementos: %.6f ms\n", tempo * 1000.0);
+     }
+    }
+
+    printf("fim dos testes precione qualquer tecla para sair...\n");
+    getchar();
 
     free(original);
     free(teste);

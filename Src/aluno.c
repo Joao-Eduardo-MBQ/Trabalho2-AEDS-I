@@ -135,3 +135,33 @@ void selectionSortA(VetorAlunos *v) {
 
 void insertionSortA(VetorAlunos *v){}
 
+void HeapSortA(VetorAlunos *v, int n){
+    int i, aux;
+    for (i = (n -1) / 2; i >= 0; i--) {
+        CriaHeapA(v, i, n - 1);
+    }
+    for(i = n - 1; i >= 1; i--) {
+        aux = v->dados[0].matricula;
+        v->dados[0].matricula = v->dados[i].matricula;
+        v->dados[i].matricula = aux;
+        CriaHeapA(v, 0, i - 1);
+    }
+}
+
+void CriaHeapA(VetorAlunos *v, int inc, int fim){
+    int aux = v->dados[inc].matricula;
+    int j = inc * 2 + 1;
+    while (j <= fim) {
+        if (j < fim && v->dados[j].matricula < v->dados[j + 1].matricula) {
+            j = j + 1;
+ } 
+ if (aux < v->dados[j].matricula) {
+        v->dados[inc].matricula = v->dados[j].matricula;
+        inc = j;
+        j = 2 * inc + 1;
+    } else {
+        j = fim + 1;
+    }
+    v->dados[inc].matricula = aux;
+}
+}
