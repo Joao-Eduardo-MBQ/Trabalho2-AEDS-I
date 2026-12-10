@@ -26,6 +26,8 @@ void listarA(const VetorAlunos *v);
 void bubbleSortA(VetorAlunos *v);
 void selectionSortA(VetorAlunos *v);
 void insertionSortA(VetorAlunos *v);
+void HeapSortA(VetorAlunos *v, int n);
+void CriaHeapA(VetorAlunos *v, int inc, int fim);
 void gerarAlunos(VetorAlunos *v, int quantidade);
 
 #endif
