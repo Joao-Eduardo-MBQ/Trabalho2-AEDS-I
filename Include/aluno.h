@@ -26,6 +26,12 @@ void listarA(const VetorAlunos *v);
 void bubbleSortA(VetorAlunos *v);
 void selectionSortA(VetorAlunos *v);
 void insertionSortA(VetorAlunos *v);
+void HeapSortA(VetorAlunos *v, int n);
+void CriaHeapA(VetorAlunos *v, int inc, int fim);
+void MergeSortA(VetorAlunos *v, int inicio, int fim);
+void IntercalarA(VetorAlunos *v, int inicio, int meio, int fim);
+void QuickSortA(VetorAlunos *v, int inicio, int fim);
+int ParticionarA(VetorAlunos *v, int inicio, int fim);
 void gerarAlunos(VetorAlunos *v, int quantidade);
 
 #endif
