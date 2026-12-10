@@ -133,5 +133,27 @@ void selectionSortA(VetorAlunos *v) {
     }
 }
 
-void insertionSortA(VetorAlunos *v){}
+
+void insertionSortA(VetorAlunos *v) {
+
+    int i, j;
+    Aluno chave;
+
+    for (i = 1; i < v->tamanho; i++) {
+
+        chave = v->dados[i];
+
+        j = i - 1;
+
+        while (j >= 0 && v->dados[j].matricula > chave.matricula) {
+
+            v->dados[j + 1] = v->dados[j];
+
+            j--;
+        }
+
+        v->dados[j + 1] = chave;
+    }
+}
+
 

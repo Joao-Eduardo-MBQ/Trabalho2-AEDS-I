@@ -167,6 +167,74 @@ int main(void) {
     }
 }
 
+    //-- TESTES INSERTION SORT --//
+    {
+    {
+        gerarAlunos(original, T1);
+        memcpy(teste, original, sizeof(VetorAlunos));
+
+        inicio = clock();
+        insertionSortA(teste);
+        fim = clock();
+
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("InsertionSort - 100 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+
+    {
+        gerarAlunos(original, T2);
+        memcpy(teste, original, sizeof(VetorAlunos));
+
+        inicio = clock();
+        insertionSortA(teste);
+        fim = clock();
+
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("InsertionSort - 1000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+
+    {
+        gerarAlunos(original, T3);
+        memcpy(teste, original, sizeof(VetorAlunos));
+
+        inicio = clock();
+        insertionSortA(teste);
+        fim = clock();
+
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("InsertionSort - 10000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+
+    {
+        gerarAlunos(original, T4);
+        memcpy(teste, original, sizeof(VetorAlunos));
+
+        inicio = clock();
+        insertionSortA(teste);
+        fim = clock();
+
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("InsertionSort - 100000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+
+    {
+        gerarAlunos(original, T5);
+        memcpy(teste, original, sizeof(VetorAlunos));
+
+        inicio = clock();
+        insertionSortA(teste);
+        fim = clock();
+
+        tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
+
+        printf("InsertionSort - 200000 elementos: %.6f ms\n", tempo * 1000.0);
+    }
+}
+    
     free(original);
     free(teste);
 
