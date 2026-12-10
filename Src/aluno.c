@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "../include/aluno.h"
 
@@ -164,4 +165,108 @@ void CriaHeapA(VetorAlunos *v, int inc, int fim){
     }
     v->dados[inc].matricula = aux;
 }
+}
+
+void IntercalarA(VetorAlunos *v, int inicio, int meio, int fim) {
+
+    int i = inicio;
+    int j = meio + 1;
+    int k = 0;
+
+    int tamanho = fim - inicio + 1;
+
+    Aluno *aux = malloc(tamanho * sizeof(Aluno));
+    if (aux == NULL) {
+        printf("Erro de alocacao de memoria no MergeSort!\n");
+        return;
+    }
+
+    // Intercala as duas partes
+    while (i <= meio && j <= fim) {
+        if (v->dados[i].matricula <= v->dados[j].matricula) {
+            aux[k++] = v->dados[i++];
+        } else {
+            aux[k++] = v->dados[j++];
+        }
+    }
+
+    // Copia os elementos restantes da primeira parte
+    while (i <= meio) {
+        aux[k++] = v->dados[i++];
+    }
+
+    // Copia os elementos restantes da segunda parte
+    while (j <= fim) {
+        aux[k++] = v->dados[j++];
+    }
+
+    // Devolve os elementos ordenados ao vetor original
+    for (i = 0; i < tamanho; i++) {
+        v->dados[inicio + i] = aux[i];
+    }
+
+    free(aux);
+}
+
+void MergeSortA(VetorAlunos *v, int inicio, int fim) {
+
+    if (inicio < fim) {
+
+        int meio = inicio + (fim - inicio) / 2;
+
+        MergeSortA(v, inicio, meio);
+        MergeSortA(v, meio + 1, fim);
+        IntercalarA(v, inicio, meio, fim);
+    }
+}
+
+static void trocarA(Aluno *a, Aluno *b) {
+    Aluno t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int ParticionarA(VetorAlunos *v, int inicio, int fim) {
+
+    int meio = inicio + (fim - inicio) / 2;
+
+    // Mediana de três: deixa a mediana em dados[fim] para ser o pivô
+    if (v->dados[meio].matricula < v->dados[inicio].matricula)
+        trocarA(&v->dados[meio], &v->dados[inicio]);
+    if (v->dados[fim].matricula < v->dados[inicio].matricula)
+        trocarA(&v->dados[fim], &v->dados[inicio]);
+    if (v->dados[meio].matricula < v->dados[fim].matricula)
+        trocarA(&v->dados[meio], &v->dados[fim]);
+
+    int pivo = v->dados[fim].matricula;
+    int i = inicio - 1;
+
+    for (int j = inicio; j < fim; j++) {
+        if (v->dados[j].matricula <= pivo) {
+            i++;
+            trocarA(&v->dados[i], &v->dados[j]);
+        }
+    }
+
+    // Coloca o pivô na posição correta
+    trocarA(&v->dados[i + 1], &v->dados[fim]);
+
+    return i + 1;
+}
+
+void QuickSortA(VetorAlunos *v, int inicio, int fim) {
+
+    while (inicio < fim) {
+
+        int pivo = ParticionarA(v, inicio, fim);
+
+        // Recursão na menor parte; a maior é tratada pelo laço
+        if (pivo - inicio < fim - pivo) {
+            QuickSortA(v, inicio, pivo - 1);
+            inicio = pivo + 1;
+        } else {
+            QuickSortA(v, pivo + 1, fim);
+            fim = pivo - 1;
+        }
+    }
 }
